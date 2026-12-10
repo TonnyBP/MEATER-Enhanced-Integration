@@ -1,0 +1,12 @@
+{
+  "domain": "meater_enhanced",
+  "name": "MEATER Enhanced",
+  "codeowners": ["@TonnyBP"],
+  "config_flow": true,
+  "documentation": "https://github.com/TonnyBP/MEATER-Enhanced-Integration",
+  "issue_tracker": "https://github.com/TonnyBP/MEATER-Enhanced-Integration/issues",
+  "iot_class": "cloud_polling",
+  "integration_type": "hub",
+  "requirements": [],
+  "version": "0.1.0"
+}

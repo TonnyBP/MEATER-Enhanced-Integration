@@ -1,0 +1,111 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "MEATER Cloud login",
+        "data": {
+          "email": "E-mail",
+          "password": "Password"
+        }
+      },
+      "reauth_confirm": {
+        "title": "MEATER Cloud login",
+        "data": {
+          "email": "E-mail",
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Invalid credentials",
+      "cannot_connect": "Cannot connect to MEATER Cloud"
+    },
+    "abort": {
+      "already_configured": "Account already configured",
+      "wrong_account": "Use the original account",
+      "reauth_successful": "Reauthentication successful"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "internal": {
+        "name": "Internal temperature"
+      },
+      "ambient": {
+        "name": "Ambient temperature"
+      },
+      "cook_target_temp": {
+        "name": "Target temperature"
+      },
+      "cook_peak_temp": {
+        "name": "Peak temperature"
+      },
+      "cook_name": {
+        "name": "Cook name"
+      },
+      "cook_state": {
+        "name": "Cook state"
+      },
+      "cook_id": {
+        "name": "Cook ID"
+      },
+      "cook_elapsed": {
+        "name": "Elapsed time"
+      },
+      "cook_time_remaining": {
+        "name": "Time remaining"
+      },
+      "cook_finish": {
+        "name": "Estimated finish"
+      },
+      "cloud_updated_at": {
+        "name": "Probe updated in Cloud"
+      },
+      "connection_state": {
+        "name": "Connection state",
+        "state": {
+          "online": "Fresh Cloud data",
+          "offline": "Not returned by Cloud",
+          "stale": "Stale Cloud data",
+          "unknown": "Unknown"
+        }
+      },
+      "api_status": {
+        "name": "API status",
+        "state": {
+          "ok": "OK",
+          "unknown": "Unknown",
+          "error": "Error",
+          "auth_error": "Authentication error",
+          "rate_limited": "Rate limited"
+        }
+      },
+      "http_status": {
+        "name": "HTTP status"
+      },
+      "last_api_response": {
+        "name": "Last API response"
+      },
+      "last_api_success": {
+        "name": "Last successful API update"
+      },
+      "last_api_attempt": {
+        "name": "Last API attempt"
+      },
+      "api_requests": {
+        "name": "API requests"
+      },
+      "active_probes": {
+        "name": "Probes returned by Cloud"
+      },
+      "fresh_probes": {
+        "name": "Probes with fresh data"
+      }
+    },
+    "button": {
+      "refresh": {
+        "name": "Refresh Cloud data"
+      }
+    }
+  }
+}
