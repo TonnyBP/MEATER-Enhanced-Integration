@@ -1,4 +1,6 @@
-# MEATER Enhanced — v0.1.1 (privat testversion)
+# MEATER Enhanced Integration
+
+Seneste udgivelse: [v0.1.1](https://github.com/TonnyBP/MEATER-Enhanced-Integration/releases/latest).
 
 Uafhængig Home Assistant-integration inspireret af den eksisterende MEATER-integration og MEATER Desktop Widget. Den benytter den officielle [MEATER Cloud REST API](https://github.com/apption-labs/meater-cloud-public-rest-api). Den overskriver ikke Home Assistants indbyggede MEATER-integration.
 
@@ -12,8 +14,19 @@ Uafhængig Home Assistant-integration inspireret af den eksisterende MEATER-inte
 
 Cloud er ikke en direkte Bluetooth-forbindelse. Der kan være forsinkelse, før Cloud fjerner en probe; et HTTP 200-svar viser alene, at API-kaldet lykkedes. Aktuelle Cloud-data betyder ikke en garanti for fysisk online-status. Integrationens opdateringsknap henter data fra Cloud, men vækker ikke proben. Behold MEATER-appens alarmer.
 
-## Manuel installation (privat repo)
-1. Download repoets ZIP fra GitHub (Code → Download ZIP; privat repo kræver adgang).
+## Installation via HACS (afventer praktisk installationstest)
+
+1. Åbn Indstillinger → Marketplace (HACS).
+2. Vælg de tre prikker → Brugerdefinerede repositorier.
+3. Indsæt `https://github.com/TonnyBP/MEATER-Enhanced-Integration` og vælg kategorien Integration.
+4. Tilføj repositoryet og installér v0.1.1.
+5. Deaktivér den eksisterende MEATER-integration for at undgå dobbelt polling (slet den ikke).
+6. Genstart Home Assistant og tilføj MEATER Enhanced under Indstillinger → Enheder og tjenester, som i trin 7–9 nedenfor.
+
+Hvis HACS-installationen ikke lykkes, benyt den manuelle vejledning. Projektet er uofficielt og ikke godkendt til HACS' standardkatalog.
+
+## Manuel installation
+1. Download [ZIP med v0.1.1](https://github.com/TonnyBP/MEATER-Enhanced-Integration/archive/refs/tags/v0.1.1.zip). GitHub-login er ikke nødvendigt.
 2. Udpak ZIP lokalt.
 3. I Home Assistant File editor/Terminal, åbn mappen med configuration.yaml (typisk /config).
 4. Opret custom_components hvis mappen mangler, og upload hele mappen custom_components/meater_enhanced inkl. translations. Slutstien skal være /config/custom_components/meater_enhanced/manifest.json.
@@ -24,7 +37,7 @@ Cloud er ikke en direkte Bluetooth-forbindelse. Der kan være forsinkelse, før 
 9. Åbn integrationens enheder. MEATER Cloud har API-diagnostik og opdateringsknap. En probe oprettes når den returneres af API'et.
 10. Ved fejl: deaktivér Enhanced og genaktivér den oprindelige integration.
 
-HACS-installation skal først afprøves ved offentlig frigivelse. MEATER Dashboard Card v0.1.6 understøtter Enhanced; vælg den nye probe i kortets editor, hvis den gamle er valgt.
+[MEATER Dashboard Card](https://github.com/TonnyBP/MEATER-Dashboard-Card) understøtter Enhanced fra v0.1.6. Vælg den nye probe i kortets editor, hvis den gamle er valgt.
 
 ## Testplan
 1. Ingen probe: HTTP 200, 0 returnerede prober. Tidligere kendte prober står som offline og målinger er utilgængelige.
@@ -37,4 +50,4 @@ HACS-installation skal først afprøves ved offentlig frigivelse. MEATER Dashboa
 
 ## Udvikling
 Python-tests: `python -m unittest discover -s tests -v` (kræver aiohttp).
-API-logikken i v0.1.0 er testet med en aktiv probe i Home Assistant. v0.1.1 ændrer kun entitetsnavne og afventer installationstest.
+Integrationens automatiske opdagelse, temperaturvisning, tilberedningsdata, entitetsnavne og overgang fra online til forældet/offline er testet med én fysisk probe i Home Assistant. Flere samtidige prober og manuel opdatering er ikke særskilt verificeret i en live-test.
