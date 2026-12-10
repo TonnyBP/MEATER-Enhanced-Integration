@@ -28,6 +28,11 @@ HUB_FIELDS = {
     "api_requests": None, "active_probes": None, "fresh_probes": None,
 }
 
+NAMES = {'internal': ('Internal temperature', 'Kernetemperatur'), 'ambient': ('Ambient temperature', 'Omgivelsestemperatur'), 'cook_target_temp': ('Target temperature', 'Måltemperatur'), 'cook_peak_temp': ('Peak temperature', 'Maksimal temperatur'), 'cook_name': ('Cook name', 'Tilberedning'), 'cook_state': ('Cook state', 'Tilberedningsstatus'), 'cook_id': ('Cook ID', 'Tilberednings-ID'), 'cook_elapsed': ('Elapsed time', 'Forløbet tid'), 'cook_time_remaining': ('Time remaining', 'Tid tilbage'), 'cook_finish': ('Estimated finish', 'Forventet sluttid'), 'cloud_updated_at': ('Probe updated in Cloud', 'Probe opdateret i Cloud'), 'connection_state': ('Connection state', 'Forbindelsesstatus'), 'api_status': ('API status', 'API-status'), 'http_status': ('HTTP status', 'HTTP-status'), 'last_api_response': ('Last API response', 'Seneste API-svar'), 'last_api_success': ('Last successful API update', 'Seneste vellykkede API-opdatering'), 'last_api_attempt': ('Last API attempt', 'Seneste API-forsøg'), 'api_requests': ('API requests', 'API-forespørgsler'), 'active_probes': ('Probes returned by Cloud', 'Prober returneret af Cloud'), 'fresh_probes': ('Probes with fresh data', 'Prober med aktuelle data')}
+
+def entity_name(key, language):
+    return NAMES[key][1 if language == 'da' else 0]
+
 def hub_info(entry):
     return dr.DeviceInfo(identifiers={(DOMAIN, entry.entry_id)}, name="MEATER Cloud", manufacturer="MEATER")
 
@@ -44,13 +49,13 @@ async def async_setup_entry(hass, entry, async_add_entities):
     known = {identifier[len(prefix):] for device in dr.async_entries_for_config_entry(registry, entry.entry_id)
              for domain, identifier in device.identifiers if domain == DOMAIN and identifier.startswith(prefix)}
     added = set()
-    async_add_entities([HubSensor(coordinator, entry, key) for key in HUB_FIELDS])
+    async_add_entities([HubSensor(coordinator, entry, key, hass.config.language) for key in HUB_FIELDS])
     def discover():
         ids = known | set(coordinator.known)
         new = ids - added
         if new:
             added.update(new)
-            async_add_entities([ProbeSensor(coordinator, entry, probe_id, key) for probe_id in sorted(new) for key in PROBE_FIELDS])
+            async_add_entities([ProbeSensor(coordinator, entry, probe_id, key, hass.config.language) for probe_id in sorted(new) for key in PROBE_FIELDS])
     discover()
     entry.async_on_unload(coordinator.async_add_listener(discover))
 
@@ -58,10 +63,11 @@ class HubSensor(CoordinatorEntity, SensorEntity):
     _attr_has_entity_name = True
     _attr_entity_category = EntityCategory.DIAGNOSTIC
 
-    def __init__(self, coordinator, entry, key):
+    def __init__(self, coordinator, entry, key, language):
         super().__init__(coordinator)
         self.key = key
         self._attr_translation_key = key
+        self._attr_name = entity_name(key, language)
         self._attr_unique_id = f"{entry.entry_id}:{key}"
         self._attr_device_info = hub_info(entry)
         self._attr_device_class = HUB_FIELDS[key]
@@ -85,11 +91,12 @@ class HubSensor(CoordinatorEntity, SensorEntity):
 class ProbeSensor(CoordinatorEntity, SensorEntity):
     _attr_has_entity_name = True
 
-    def __init__(self, coordinator, entry, probe_id, key):
+    def __init__(self, coordinator, entry, probe_id, key, language):
         super().__init__(coordinator)
         self.probe_id, self.key = probe_id, key
         self.field, self._attr_device_class, self._attr_native_unit_of_measurement = PROBE_FIELDS[key]
         self._attr_translation_key = key
+        self._attr_name = entity_name(key, language)
         self._attr_unique_id = f"{entry.entry_id}:{probe_id}:{key}"
         self._attr_device_info = dr.DeviceInfo(identifiers={(DOMAIN, f"{entry.entry_id}:{probe_id}")},
             name=f"MEATER Probe {probe_id[-6:]}", manufacturer="MEATER", via_device=(DOMAIN, entry.entry_id))

@@ -1,4 +1,4 @@
-# MEATER Enhanced — v0.1.0 (privat testversion)
+# MEATER Enhanced — v0.1.1 (privat testversion)
 
 Uafhængig Home Assistant-integration inspireret af den eksisterende MEATER-integration og MEATER Desktop Widget. Den benytter den officielle [MEATER Cloud REST API](https://github.com/apption-labs/meater-cloud-public-rest-api). Den overskriver ikke Home Assistants indbyggede MEATER-integration.
 
@@ -24,7 +24,7 @@ Cloud er ikke en direkte Bluetooth-forbindelse. Der kan være forsinkelse, før 
 9. Åbn integrationens enheder. MEATER Cloud har API-diagnostik og opdateringsknap. En probe oprettes når den returneres af API'et.
 10. Ved fejl: deaktivér Enhanced og genaktivér den oprindelige integration.
 
-HACS-installation skal først afprøves ved offentlig frigivelse. Det eksisterende MEATER Dashboard Card er ikke endnu tilpasset automatisk valg af Enhanced-entiteter.
+HACS-installation skal først afprøves ved offentlig frigivelse. MEATER Dashboard Card v0.1.6 understøtter Enhanced; vælg den nye probe i kortets editor, hvis den gamle er valgt.
 
 ## Testplan
 1. Ingen probe: HTTP 200, 0 returnerede prober. Tidligere kendte prober står som offline og målinger er utilgængelige.
@@ -37,4 +37,4 @@ HACS-installation skal først afprøves ved offentlig frigivelse. Det eksisteren
 
 ## Udvikling
 Python-tests: `python -m unittest discover -s tests -v` (kræver aiohttp).
-Denne version er ikke verificeret i en rigtig Home Assistant-installation eller mod en aktiv probe endnu.
+API-logikken i v0.1.0 er testet med en aktiv probe i Home Assistant. v0.1.1 ændrer kun entitetsnavne og afventer installationstest.
